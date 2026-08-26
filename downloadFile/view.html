@@ -1,0 +1,39 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Download file</title>
+    <script>
+      // javascript code goes here
+      document.addEventListener("DOMContentLoaded", async function () {
+        const ul = document.getElementById("list-files");
+
+        const renderData = function (files) {
+          files.forEach(function (each) {
+            const li = document.createElement("li");
+            const a = document.createElement("a");
+
+            li.innerText = "download ";
+            li.appendChild(a);
+            ul.appendChild(li);
+
+            a.href = "/download?path=" + encodeURI(each.path);
+            a.innerText = each.filename;
+            a.target = "_blank";
+          });
+        };
+
+        try {
+          const res = await fetch("/list-files");
+          if (!res.ok) throw new Error(await res.text());
+          const files = await res.json();
+          renderData(files);
+        } catch (err) {
+          alert("ERROR: " + err.message);
+        }
+      });
+    </script>
+  </head>
+  <body>
+    <ul id="list-files"></ul>
+  </body>
+</html>

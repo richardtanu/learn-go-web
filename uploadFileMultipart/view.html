@@ -1,0 +1,43 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Multiple Upload</title>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        document
+          .getElementById("user-form")
+          .addEventListener("submit", async function (e) {
+            e.preventDefault();
+
+            const form = e.target;
+            const files = document.getElementById("upload-file").files;
+            const formData = new FormData();
+
+            for (const file of files) {
+              formData.append("files", file);
+            }
+
+            try {
+              const res = await fetch(form.action, {
+                method: form.method,
+                body: formData
+              });
+              const text = await res.text();
+              if (!res.ok) throw new Error(text);
+              alert(text);
+              form.reset();
+            } catch (err) {
+              alert("ERROR: " + err.message);
+            }
+          });
+      });
+    </script>
+  </head>
+  <body>
+    <form id="user-form" method="post" action="/upload">
+      <input required multiple id="upload-file" type="file" />
+      <br />
+      <button id="btn-upload" type="submit">Upload!</button>
+    </form>
+  </body>
+</html>
